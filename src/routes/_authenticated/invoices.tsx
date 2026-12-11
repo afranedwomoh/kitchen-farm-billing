@@ -61,7 +61,7 @@ function InvoicesPage() {
         </div>
         <Dialog open={open} onOpenChange={setOpen}>
           <DialogTrigger asChild><Button><Plus className="h-4 w-4 mr-2" />New invoice</Button></DialogTrigger>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
             <DialogHeader><DialogTitle>New invoice</DialogTitle></DialogHeader>
             <DocumentBuilder kind="invoice" userId={user?.id ?? ""} defaultVatRate={vat} symbol={symbol}
               onSaved={async (id) => { setOpen(false); await router.invalidate(); await load(); setViewId(id); }} />
@@ -97,7 +97,7 @@ function InvoicesPage() {
         </Table>
       </div>
       <Dialog open={!!viewId} onOpenChange={(o) => !o && setViewId(null)}>
-        <DialogContent className="w-[95vw] max-w-2xl" onInteractOutside={(e) => e.preventDefault()} onPointerDownOutside={(e) => e.preventDefault()}>
+        <DialogContent className="w-[95vw] max-w-2xl max-h-[85vh] overflow-y-auto" onInteractOutside={(e) => e.preventDefault()} onPointerDownOutside={(e) => e.preventDefault()}>
           {viewId && (
             <InvoicePreview
               id={viewId}
@@ -205,7 +205,7 @@ function InvoicePreview({ id, isAdmin, userId, defaultVatRate, symbol, onStatusC
       </div>
 
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
-        <DialogContent className="w-[95vw] max-w-2xl">
+        <DialogContent className="w-[95vw] max-w-2xl max-h-[85vh] overflow-y-auto">
           <DialogHeader><DialogTitle>Edit invoice</DialogTitle></DialogHeader>
           {editInitial && (
             <DocumentBuilder kind="invoice" userId={userId} defaultVatRate={defaultVatRate} symbol={symbol}
